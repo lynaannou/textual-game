@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "C/C++: Build .exe - Task",
+      "type": "shell",
+      "command": "C:/msys64/mingw64/bin/g++.exe",
+      "args": [
+        "-g",
+        "${workspaceFolder}/Home/src/${fileBasename}",
+        "-o",
+        "${workspaceFolder}/Home/build/${fileBasenameNoExtension}.exe",
+
+        "-I", "C:/msys64/mingw64/include",
+        "-L", "C:/msys64/mingw64/lib",
+
+        "-lbgi", "-lgdi32", "-lcomdlg32", "-luuid", "-loleaut32", "-lole32"
+      ],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}

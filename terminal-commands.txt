@@ -1,0 +1,16 @@
+$env:Path = "C:\msys64\mingw32\bin;$env:Path"
+
+& "C:\msys64\mingw32\bin\g++.exe" -std=gnu++17 -g -c `
+ "C:\Users\HP\Downloads\graphics.h-project-template-main\graphics.h-project-template-main\Home\src\textual-game.cpp" `
+ -I "C:\msys64\mingw32\include" -o "$env:USERPROFILE\Desktop\textual-game.o" -v
+$LASTEXITCODE
+
+
+& "C:\msys64\mingw32\bin\g++.exe" "$env:USERPROFILE\Desktop\textual-game.o" `
+ -o "$env:USERPROFILE\Desktop\textual-game.exe" `
+ -L "C:\msys64\mingw32\lib" -lbgi -lgdi32 -lcomdlg32 -luuid -loleaut32 -lole32 -v
+$LASTEXITCODE
+
+Test-Path "$env:USERPROFILE\Desktop\textual-game.exe"
+Get-Item "$env:USERPROFILE\Desktop\textual-game.exe" | Format-List FullName,Length,LastWriteTime
+& "$env:USERPROFILE\Desktop\textual-game.exe"
